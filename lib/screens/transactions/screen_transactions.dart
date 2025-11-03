@@ -30,6 +30,11 @@ class ScreenTransactions extends StatelessWidget {
           padding: const EdgeInsets.all(10.0),
           child: Column(
             children: [
+              _buildSummarySection(
+                income: totalIncome,
+                expense: totalExpense,
+              ),
+              const SizedBox(height: 20),
               Expanded(
                 child: newList.isEmpty
                     ? _buildEmptyState(context)
@@ -67,10 +72,6 @@ class ScreenTransactions extends StatelessWidget {
                             const SizedBox(height: 10),
                         itemCount: newList.length,
                       ),
-              ),
-              _buildSummarySection(
-                income: totalIncome,
-                expense: totalExpense,
               ),
             ],
           ),
@@ -150,7 +151,7 @@ class ScreenTransactions extends StatelessWidget {
     final balanceColor =
         balance >= 0 ? Colors.lightGreenAccent : const Color(0xFFFFC9C6);
     return Container(
-      margin: const EdgeInsets.only(top: 16),
+      margin: const EdgeInsets.symmetric(vertical: 4),
       padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 22),
       decoration: BoxDecoration(
         gradient: const LinearGradient(
@@ -175,10 +176,11 @@ class ScreenTransactions extends StatelessWidget {
         children: [
           Row(
             children: const [
-              Icon(Icons.auto_graph, color: Colors.white, size: 20),
+              Icon(Icons.account_balance_wallet_outlined,
+                  color: Colors.white, size: 20),
               SizedBox(width: 8),
               Text(
-                'Monthly Snapshot',
+                'Account Summary',
                 style: TextStyle(
                   fontSize: 16,
                   fontWeight: FontWeight.w600,
@@ -192,10 +194,11 @@ class ScreenTransactions extends StatelessWidget {
             children: [
               Expanded(
                 child: _AnimatedSummaryValue(
-                  label: 'Income',
+                  label: 'Credits',
                   value: income,
                   color: Colors.white,
                   icon: Icons.trending_up,
+                  prefixSymbol: '+',
                 ),
               ),
               const SizedBox(width: 12),
@@ -205,6 +208,7 @@ class ScreenTransactions extends StatelessWidget {
                   value: expense,
                   color: Colors.white.withOpacity(0.9),
                   icon: Icons.trending_down,
+                  prefixSymbol: '-',
                 ),
               ),
               const SizedBox(width: 12),

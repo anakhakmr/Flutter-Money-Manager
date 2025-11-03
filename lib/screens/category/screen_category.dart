@@ -75,12 +75,10 @@ class _ScreenCategoryState extends State<ScreenCategory>
           ),
           child: TabBar(
             controller: _tabController,
-            indicatorPadding: const EdgeInsets.symmetric(
-              horizontal: 4,
-              vertical: 2,
-            ),
+            indicatorPadding: EdgeInsets.zero,
+            dividerColor: Colors.transparent,
             indicator: BoxDecoration(
-              borderRadius: BorderRadius.circular(18),
+              borderRadius: BorderRadius.circular(16),
               gradient: const LinearGradient(
                 colors: [
                   Color(0xFFFFFFFF),
@@ -100,14 +98,25 @@ class _ScreenCategoryState extends State<ScreenCategory>
             splashFactory: InkSparkle.splashFactory,
             labelColor: Colors.indigo,
             unselectedLabelColor: Colors.white.withOpacity(0.8),
+            labelPadding: EdgeInsets.zero,
             labelStyle: const TextStyle(
               fontSize: 14,
               fontWeight: FontWeight.w600,
               letterSpacing: 0.3,
             ),
-            tabs: const [
-              Tab(text: 'Income'),
-              Tab(text: 'Expense'),
+            tabs: [
+              Tab(
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 10),
+                  child: const Text('Income'),
+                ),
+              ),
+              Tab(
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 10),
+                  child: const Text('Expense'),
+                ),
+              ),
             ],
           ),
         ),

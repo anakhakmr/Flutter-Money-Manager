@@ -50,6 +50,7 @@ class _CategoryCard extends StatelessWidget {
 
   final CategoryModel category;
   final CategoryType type;
+  static const _deleteColor = Color(0xFFFE4A49);
 
   @override
   Widget build(BuildContext context) {
@@ -133,7 +134,7 @@ class _CategoryCard extends StatelessWidget {
                 IconButton(
                   onPressed: () => _confirmDelete(context),
                   icon: const Icon(Icons.delete_outline),
-                  color: accentColor,
+                  color: _deleteColor,
                   tooltip: 'Delete category',
                 ),
               ],
@@ -160,8 +161,7 @@ class _CategoryCard extends StatelessWidget {
           ),
           FilledButton(
             style: FilledButton.styleFrom(
-              backgroundColor:
-                  type == CategoryType.expense ? const Color(0xFFFE4A49) : Colors.green,
+              backgroundColor: _deleteColor,
             ),
             onPressed: () => Navigator.of(ctx).pop(true),
             child: const Text('Delete'),
